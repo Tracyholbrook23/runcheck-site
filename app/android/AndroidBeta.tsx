@@ -122,7 +122,7 @@ export default function AndroidBeta() {
           <div className="rounded-2xl bg-zinc-900 p-5 flex flex-col gap-3">
             <p className="font-semibold">On an iPhone?</p>
             <p className="text-sm text-zinc-400 leading-6">
-              This beta is for Android phones. RunCheck is already on the App Store.
+              This beta is for Android phones. RunCheck is already on the App Store. Have an Android too? Open this page on it.
             </p>
             <a
               href={APP_STORE_URL}
@@ -133,6 +133,7 @@ export default function AndroidBeta() {
           </div>
         )}
 
+        {device !== "iphone" && (
         <ol className="flex flex-col gap-4">
           {steps.map((step, i) => (
             <li key={step.title} className="rounded-2xl bg-zinc-900 p-5 flex flex-col gap-3">
@@ -154,6 +155,7 @@ export default function AndroidBeta() {
             </li>
           ))}
         </ol>
+        )}
 
         <p className="text-sm text-zinc-500 leading-6">
           Use the Google account your phone uses for the Play Store. Keep RunCheck installed and
