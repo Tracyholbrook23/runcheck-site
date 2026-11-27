@@ -7,6 +7,8 @@ import { ArrowRight } from "lucide-react";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { Reveal } from "../components/Reveal";
+import ClothingRailHero from "@/components/ui/product-rail-gallery";
+import type { RailGarment } from "@/components/ui/product-rail-gallery";
 
 type ProductImage = { src: string; alt: string };
 
@@ -187,6 +189,25 @@ const PRODUCTS: Product[] = [
   },
 ];
 
+/* Clothing rail: cut-out photos on a 400 x 570 canvas in public/merch/rail. */
+const RAIL_ITEMS: RailGarment[] = [
+  { id: "tee-black", name: "Logo Tee · Black", tag: "$24.99", description: "Super soft Bella+Canvas tee with the RunCheck logo on the chest.", details: ["Bella+Canvas cotton", "Classic fit"], image: "/merch/rail/tee-black.webp", backImage: "/merch/rail/tee-black-back.webp" },
+  { id: "snapback-black", name: "Snapback · Black", tag: "$27.99", description: "Structured snapback with the RunCheck logo embroidered on the front. Black Friday, 20% off.", details: ["Embroidered logo", "One size, adjustable"], image: "/merch/rail/snapback-black.webp", backImage: "/merch/rail/snapback-black-back.webp" },
+  { id: "tee-orange", name: "Logo Tee · Orange", tag: "$24.99", description: "Super soft Bella+Canvas tee with the RunCheck logo on the chest.", details: ["Bella+Canvas cotton", "Classic fit"], image: "/merch/rail/tee-orange.webp", backImage: "/merch/rail/tee-orange-back.webp" },
+  { id: "snapback-tan", name: "Snapback · Tan", tag: "$27.99", description: "Tan snapback with a navy brim and the RunCheck logo embroidered on the front. Black Friday, 20% off.", details: ["Embroidered logo", "One size, adjustable"], image: "/merch/rail/snapback-tan.webp", backImage: "/merch/rail/snapback-tan-back.webp" },
+  { id: "tee-white", name: "Logo Tee · White", tag: "$24.99", description: "Super soft Bella+Canvas tee with the RunCheck logo on the chest.", details: ["Bella+Canvas cotton", "Classic fit"], image: "/merch/rail/tee-white.webp", backImage: "/merch/rail/tee-white-back.webp" },
+  { id: "snapback-white", name: "Snapback · White", tag: "$27.99", description: "White snapback with the RunCheck logo embroidered on the front. Black Friday, 20% off.", details: ["Embroidered logo", "One size, adjustable"], image: "/merch/rail/snapback-white.webp", backImage: "/merch/rail/snapback-white-back.webp" },
+];
+
+const RAIL_LINKS: Record<string, string> = {
+  "tee-black": `${SHOP_URL}/runcheck-logo-tee`,
+  "tee-orange": `${SHOP_URL}/runcheck-logo-tee-orange`,
+  "tee-white": `${SHOP_URL}/runcheck-logo-tee-white`,
+  "snapback-black": `${SHOP_URL}/runcheck-snapback-hat-black`,
+  "snapback-tan": `${SHOP_URL}/runcheck-snapback-hat-tan`,
+  "snapback-white": `${SHOP_URL}/runcheck-snapback-hat-white`,
+};
+
 const DRAG_STEP_PX = 70;
 
 /* Black Friday banner shows through the end of Cyber Monday (Dec 1, 2026, Central time). */
@@ -276,7 +297,7 @@ function ProductGallery({ colorway, priority }: { colorway: Colorway; priority: 
         </AnimatePresence>
 
         {!showModel && (
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-black/70 backdrop-blur-sm border border-zinc-700 rounded-full px-4 py-2 text-[11px] font-semibold text-zinc-300 opacity-90 group-hover:opacity-100 transition-opacity pointer-events-none">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-zinc-500 pointer-events-none">
             <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M8 9l-4 3 4 3M16 9l4 3-4 3" />
             </svg>
@@ -333,10 +354,9 @@ function ProductSpotlight({ product, index }: { product: Product; index: number 
         <Reveal delay={100} className={flip ? "lg:order-1" : ""}>
           <div className="flex flex-col gap-6 lg:pt-4">
             <div>
-              <span className="inline-flex items-center gap-2 bg-orange-500/15 border border-orange-500/40 text-orange-300 text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-5">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
+              <p className="text-[11px] font-bold uppercase tracking-widest mb-4" style={{ color: "#c2410c" }}>
                 {product.badge}
-              </span>
+              </p>
               <Heading className="merch-product-title text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-3">
                 {product.name}
               </Heading>
@@ -350,7 +370,7 @@ function ProductSpotlight({ product, index }: { product: Product; index: number 
               {product.compareAt && (
                 <>
                   <span className="text-xl text-zinc-500 line-through">{product.compareAt}</span>
-                  <span className="self-center rounded-full bg-[#FF5A1F] text-black text-xs font-bold uppercase tracking-wider px-3 py-1">
+                  <span className="text-sm font-bold uppercase tracking-wider" style={{ color: "#c2410c" }}>
                     {percentOff(product.price, product.compareAt)}% off
                   </span>
                 </>
@@ -447,7 +467,7 @@ function WaitlistForm() {
             key="success"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-3 justify-center bg-orange-500/10 border border-orange-500/25 text-orange-300 rounded-full px-6 py-4 text-sm font-semibold max-w-md mx-auto"
+            className="text-center text-sm font-semibold max-w-md mx-auto"
           >
             You&rsquo;re on the list, we&rsquo;ll email you the second new gear drops.
           </motion.div>
@@ -495,26 +515,80 @@ export default function Merch() {
         <div className="relative z-10 flex flex-col min-h-screen">
           <Nav activePath="/merch" />
 
-          {/* Hero */}
-          <section className="relative flex flex-col items-center justify-center text-center px-6 pt-40 pb-16 overflow-hidden">
-            <div className="relative z-10 max-w-xl">
-              <p className="mc-sub text-[11px] font-bold uppercase tracking-widest text-orange-500 mb-5">Merch</p>
-              <h2 className="mc-title text-5xl sm:text-6xl font-extrabold tracking-tighter leading-tight mb-6">
+          {/* Hero: full-bleed photo */}
+          <section className="merch-hero relative min-h-[88vh] w-full overflow-hidden flex items-end">
+            <Image
+              src="/photos/rr/rr-organize.webp"
+              alt="Players gathered around the run at Round Rock Sports Center"
+              fill
+              priority
+              sizes="100vw"
+              quality={85}
+              className="object-cover"
+              style={{ objectPosition: "50% 40%" }}
+            />
+            <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,10,10,.82) 0%, rgba(10,10,10,.35) 45%, rgba(10,10,10,.1) 100%)" }} />
+            <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-16 sm:pb-20" style={{ color: "#F2EFE7" }}>
+              <p className="mc-sub text-[11px] font-bold uppercase tracking-widest mb-4" style={{ color: "#FF5A1F" }}>Merch</p>
+              <h2 className="mc-title text-5xl sm:text-7xl font-extrabold tracking-tighter leading-none mb-5" style={{ color: "#F2EFE7" }}>
                 RunCheck Gear
               </h2>
-              <p className="mc-sub text-zinc-400 text-lg leading-8 max-w-md mx-auto">
+              <p className="mc-sub text-lg leading-8 max-w-md" style={{ color: "rgba(242,239,231,.85)" }}>
                 Gear for the pickup basketball community, made to actually wear on the court and off it.
               </p>
               {saleOn && (
-                <a
-                  href="#snapback"
-                  className="mc-sub mt-8 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-bold"
-                  style={{ color: "#F2EFE7" }}
-                >
-                  <span className="uppercase tracking-widest" style={{ color: "#FF5A1F" }}>Black Friday</span>
-                  <span>Up to 33% off hats and shorts</span>
-                </a>
+                <p className="mc-sub mt-6 text-base font-bold" style={{ color: "#F2EFE7" }}>
+                  <span className="uppercase tracking-widest mr-3" style={{ color: "#FF5A1F" }}>Black Friday</span>
+                  Up to 33% off hats and shorts
+                </p>
               )}
+              <a href="#rail" className="mc-sub mt-8 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold" style={{ background: "#F2EFE7", color: "#0A0A0A" }}>
+                Shop the rail <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </section>
+
+          {/* Clothing rail */}
+          <section id="rail" className="w-full scroll-mt-24">
+            <ClothingRailHero
+              items={RAIL_ITEMS}
+              hanger="clip"
+              autoplay
+              eyebrow={saleOn ? "Black Friday · Up to 33% off" : "On the rail"}
+              heading="Pick something off the rail."
+              caption="Hover or tap a piece to turn it. Tap again to see the back."
+              detailAction={(item) => {
+                const url = RAIL_LINKS[item.id];
+                return url ? (
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold" style={{ background: "#0A0A0A", color: "#F2EFE7" }}>
+                    Buy now <ArrowRight className="w-4 h-4" />
+                  </a>
+                ) : null;
+              }}
+              action={
+                <a href="https://runcheck-shop.fourthwall.com/collections/all" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold" style={{ background: "#0A0A0A", color: "#F2EFE7" }}>
+                  Shop the store <ArrowRight className="w-4 h-4" />
+                </a>
+              }
+            />
+          </section>
+
+          {/* Full-bleed photo band */}
+          <section className="relative h-[70vh] min-h-[420px] w-full overflow-hidden flex items-end">
+            <Image
+              src="/photos/rr/rr-smile-full.webp"
+              alt="A player smiling with the ball after a run"
+              fill
+              sizes="100vw"
+              quality={85}
+              className="object-cover"
+              style={{ objectPosition: "50% 25%" }}
+            />
+            <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(10,10,10,.7) 0%, rgba(10,10,10,0) 55%)" }} />
+            <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pb-14">
+              <h2 className="text-4xl sm:text-6xl font-extrabold tracking-tighter leading-none" style={{ color: "#F2EFE7" }}>
+                Made for the run.
+              </h2>
             </div>
           </section>
 
