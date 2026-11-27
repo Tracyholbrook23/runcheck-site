@@ -68,7 +68,7 @@ export function ShopGrid({ items, saleOn, allUrl }: { items: ShopItem[]; saleOn:
         {/* Controls: sticky so search and filters stay in reach while browsing */}
         <div className="merch-shop-bar sticky top-16 sm:top-20 z-30 -mx-4 sm:mx-0 px-4 sm:px-0 py-3 mb-6">
           <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
-            <label className="relative flex-1 lg:max-w-sm">
+            <label className="relative flex-1 lg:flex-none lg:w-72">
               <span className="sr-only">Search products</span>
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "#8a8378" }} />
               <input
@@ -85,7 +85,7 @@ export function ShopGrid({ items, saleOn, allUrl }: { items: ShopItem[]; saleOn:
                 </button>
               )}
             </label>
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 lg:flex-1">
+            <div className="flex min-w-0 items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 lg:flex-1">
               {visibleFilters.map((f) => {
                 const active = f === filter;
                 return (
