@@ -20,8 +20,11 @@ export function SaleScroll() {
 
   // Letters land one line after another, then the details fade up.
   const spread = small ? 22 : 50;
-  const detailsOpacity = useTransform(scrollYProgress, [0.5, 0.65], [0, 1]);
-  const detailsY = useTransform(scrollYProgress, [0.5, 0.65], [24, 0]);
+  // Function form keeps this on the JS side. The array form gets handed to the
+  // browser's native ScrollTimeline, which tracks the whole page, not this section.
+  const reveal = (v: number) => Math.min(1, Math.max(0, (v - 0.5) / 0.15));
+  const detailsOpacity = useTransform(scrollYProgress, (v) => reveal(v));
+  const detailsY = useTransform(scrollYProgress, (v) => (1 - reveal(v)) * 24);
   const done = useTransform(scrollYProgress, () => 1);
   const progress = reduce ? done : scrollYProgress;
 
