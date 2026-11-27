@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -25,6 +25,8 @@ type Product = {
   badge: string;
   description: string;
   price: string;
+  /** Original price, shown crossed out when the item is on sale. */
+  compareAt?: string;
   priceNote: string;
   details: string[];
   colorways: Colorway[];
@@ -40,6 +42,7 @@ const PRODUCTS: Product[] = [
     description:
       "The same snapback from the original run, now open to everyone. Structured mid-profile fit with a curved brim and the RunCheck logo stitched across the front.",
     price: "$27.99",
+    compareAt: "$35.00",
     priceNote: "one size, adjustable strap",
     details: [
       "Structured mid-profile fit with a curved brim",
@@ -82,6 +85,53 @@ const PRODUCTS: Product[] = [
           { src: "/merch/snapback-white.webp", alt: "RunCheck Snapback in white, front view" },
           { src: "/merch/snapback-white-angle.webp", alt: "RunCheck Snapback in white, angled view" },
           { src: "/merch/snapback-white-back.webp", alt: "RunCheck Snapback in white, back view with strap" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "youth-shorts",
+    name: "RunCheck Youth Logo Shorts",
+    badge: "New drop, youth sizes",
+    description:
+      "Lightweight mesh basketball shorts with the RunCheck logo, sized for young hoopers. Built for pickup runs, practice, and everyday wear.",
+    price: "$30.00",
+    compareAt: "$45.00",
+    priceNote: "youth sizes 8 to 20",
+    details: [
+      "Youth sizes 8 to 20 (about 19 to 24 inch waist)",
+      "Lightweight, moisture-wicking recycled polyester with two-way stretch",
+      "Adjustable drawcord waistband, regular fit",
+    ],
+    colorways: [
+      {
+        id: "orange",
+        label: "Orange",
+        swatch: "#f26b2a",
+        buyUrl: `${SHOP_URL}/runcheck-logo-shorts-orange`,
+        spinFrames: [
+          { src: "https://imgproxy.fourthwall.dev/bP74Zk4tJkbb5JuawNOhef1ww5-8jOfNCMPj21s2AuU/w:1920/sm:1/enc/4HtyyEfLi1U5gk2d/YNDgHEs8LHkw7nLZ/tl_lMSKvoVuZRwqS/ZD8gBsKPtQGUdGdd/W1MWBWnmif2ge7Pw/-U9Im4BSJ3IGS9Mw/GzAe0ukbC1Z6Ahwy/rTc42xcc5hMsFBsb/CDDLAaUL5n0mQGK2/5U00VSP_bdcOHgGu/btFOYgV80sOdoXIC/jp-OVwcCfOSVJKTb/YxnoEOebX2liZMuu/bw7tqQPfK-u-a9PL/utK1gbfR39k.webp", alt: "RunCheck Youth Logo Shorts in orange, front view" },
+          { src: "https://imgproxy.fourthwall.dev/KXco_OiopuC0LsIXvxGw3aFfuZcSf3onpr7uJcXdLUs/w:1920/sm:1/enc/D6pRmLDbumuRgEbz/_Ef-8k8sgRF4pbMu/sayYGvPwgPJ1ABFE/WTdgdNgYVgrJjjZP/J5ruLORreZ_uQ1o1/mv4wV8M4VUEJSGOo/msbqmdwO9Kjy4qdj/QPcJog1-Cp8VkMBK/6B46IbSKUvCim7dz/gk_KZeaHztTqhvHu/tT2haWORM4hHK2TK/3QO3JbqOJg4GbInF/Hof25MkJpaRoFlAH/EAXN_PbsuIQIX3Vu/EG2xd4xnWMU.webp", alt: "RunCheck Youth Logo Shorts in orange, back view" },
+        ],
+      },
+      {
+        id: "blue",
+        label: "Blue",
+        swatch: "#2b5fee",
+        buyUrl: `${SHOP_URL}/runcheck-logo-shorts-blue`,
+        spinFrames: [
+          { src: "https://imgproxy.fourthwall.dev/O4_CfBOP9mumNgGQk2n9iq7kBIZacFs0DYZKjvoTUPs/w:1920/sm:1/enc/lBTjMajvhlzn7dzK/fho2XdSifMiBVeKk/kjCeoFMHVn9Jir6i/RRZoIHHJgTUbMYuD/2dzGmhfvDC2ylhN7/HlbT6Ms2NacCvuKp/pwblg93krHG0JXti/qqwm9RoGip5oDZt5/DCuXtgeX2yj4q_h5/CIfaQ8dkgJdiRrKE/mqKpgEUujKjlPTzb/4JqIY2QUHlSk4zA5/A6oM1ElXzLO_zygE/PeVpdBfGPvqeHKHK/ZvacIU31vA8.webp", alt: "RunCheck Youth Logo Shorts in blue, front view" },
+          { src: "https://imgproxy.fourthwall.dev/L7fgLx9nOYuN6tbHU_S5QqCDKwaaqo8ppgL7gUvyJ6w/w:1920/sm:1/enc/PEarw93h-PZt0w8D/VvzIbTq1jS5h8MT2/F9A5UCHE2lgxCP-d/eAicvIpJ0l2uLV7L/wpHa3kDCroGWpp4g/ZA0EhXzIZVBW8VYf/igGi-REJm5hnAZJB/x0HWA7XgGjfakWJ7/3KMcTesCOZiTrvXb/4h5Pw5Ew_2c5uDft/CScgYkBzzp_vw1-6/mo9gBvwq207s-nOL/68zlhJP2CZamxufx/JDne-iRfc7pE3igO/ElZWZdYWB2Y.webp", alt: "RunCheck Youth Logo Shorts in blue, back view" },
+        ],
+      },
+      {
+        id: "black",
+        label: "Black",
+        swatch: "#0a0a0a",
+        buyUrl: `${SHOP_URL}/runcheck-logo-shorts-black`,
+        spinFrames: [
+          { src: "https://imgproxy.fourthwall.dev/cMobEcLGf1-OFsZZeCi80TNGR2FYGDGIO0zcWa4SI-I/w:1920/sm:1/enc/elWCQYc98Re_nhJY/lc63iAd-uybB4v7M/YyNmRIYXrHm2jNHk/3cyDz2yFBaZ7Sxxn/Jh69IxgLIm2Phx8l/jASfCA2dRKkWPns2/nqi63sKhSVFSbsBQ/68ZpOZ_1wQwGKjks/a2myjoRGE0tmmuLy/WnuDYpqdK9JF69Rj/7phvD0uopMc97sHL/_fmLui_5jcAMF9-u/-RvdJkbioibMyb1x/p63typGws5jDc1dC/p9TAw_UAZFI.webp", alt: "RunCheck Youth Logo Shorts in black, front view" },
+          { src: "https://imgproxy.fourthwall.dev/b7NQC-2Tg1TDUx4iCHqE3l-TrdXvq8GAMVI2nXPI8pE/w:1920/sm:1/enc/jGr1VmIuuniv2f2o/EudUe8-iZKBgnsM2/BDQM2z8wg43urj06/KuSeIbjD0t0zq4YP/mf-nfgRFR8VhyTma/MTA7SD4nwkAbglwZ/S4PMVhJCdlezr3WB/7-J37S5ePb8R03aj/6Z21oalu6kstQUOe/IvriR8U5q3F8zGcH/Hvtl_ppIyMOlHixI/KnPRvcmiVdMqW8rm/Jx6k-88Y2_2Tw1zm/Rb3lMkrc62S8UIcO/xnBznoHj6oE.webp", alt: "RunCheck Youth Logo Shorts in black, back view" },
         ],
       },
     ],
@@ -139,6 +189,22 @@ const PRODUCTS: Product[] = [
 
 const DRAG_STEP_PX = 70;
 
+/* Black Friday banner shows through the end of Cyber Monday (Dec 1, 2026, Central time). */
+const SALE_ENDS = new Date("2026-12-02T06:00:00Z");
+
+const noSubscribe = () => () => {};
+
+/* True until the sale ends. Hidden during server render so the page never shows a stale banner. */
+function useSaleOn() {
+  return useSyncExternalStore(noSubscribe, () => Date.now() < SALE_ENDS.getTime(), () => false);
+}
+
+function percentOff(price: string, compareAt: string) {
+  const now = parseFloat(price.replace(/[^0-9.]/g, ""));
+  const was = parseFloat(compareAt.replace(/[^0-9.]/g, ""));
+  return Math.round((1 - now / was) * 100);
+}
+
 function ProductGallery({ colorway, priority }: { colorway: Colorway; priority: boolean }) {
   const [frame, setFrame] = useState(0);
   const [showModel, setShowModel] = useState(false);
@@ -188,7 +254,6 @@ function ProductGallery({ colorway, priority }: { colorway: Colorway; priority: 
           showModel ? "" : "cursor-grab active:cursor-grabbing"
         }`}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-transparent pointer-events-none z-10" />
         <AnimatePresence mode="wait">
           <motion.div
             key={current.src}
@@ -280,8 +345,16 @@ function ProductSpotlight({ product, index }: { product: Product; index: number 
               </p>
             </div>
 
-            <div className="flex items-baseline gap-3">
+            <div className="flex flex-wrap items-baseline gap-3">
               <span className="text-4xl font-extrabold text-white">{product.price}</span>
+              {product.compareAt && (
+                <>
+                  <span className="text-xl text-zinc-500 line-through">{product.compareAt}</span>
+                  <span className="self-center rounded-full bg-[#FF5A1F] text-black text-xs font-bold uppercase tracking-wider px-3 py-1">
+                    {percentOff(product.price, product.compareAt)}% off
+                  </span>
+                </>
+              )}
               <span className="text-sm text-zinc-500">{product.priceNote}</span>
             </div>
 
@@ -410,6 +483,7 @@ function WaitlistForm() {
 }
 
 export default function Merch() {
+  const saleOn = useSaleOn();
   return (
     <>
       <style>{`
@@ -417,7 +491,7 @@ export default function Merch() {
         .mc-title{animation:fadeUp .85s cubic-bezier(.16,1,.3,1) .1s both}
         .mc-sub  {animation:fadeUp .85s cubic-bezier(.16,1,.3,1) .25s both}
       `}</style>
-      <div className="era-subpage bg-black text-white min-h-screen relative">
+      <div className="era-subpage merch-flat bg-black text-white min-h-screen relative">
         <div className="relative z-10 flex flex-col min-h-screen">
           <Nav activePath="/merch" />
 
@@ -431,6 +505,16 @@ export default function Merch() {
               <p className="mc-sub text-zinc-400 text-lg leading-8 max-w-md mx-auto">
                 Gear for the pickup basketball community, made to actually wear on the court and off it.
               </p>
+              {saleOn && (
+                <a
+                  href="#snapback"
+                  className="mc-sub mt-8 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full bg-[#0A0A0A] px-6 py-3 text-sm font-bold"
+                  style={{ color: "#F2EFE7" }}
+                >
+                  <span className="uppercase tracking-widest" style={{ color: "#FF5A1F" }}>Black Friday</span>
+                  <span>Up to 33% off hats and shorts</span>
+                </a>
+              )}
             </div>
           </section>
 
