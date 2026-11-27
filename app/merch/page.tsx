@@ -319,7 +319,7 @@ function ProductGallery({ colorway, priority }: { colorway: Colorway; priority: 
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerLeave={onPointerUp}
-        className={`group relative aspect-square w-full rounded-3xl overflow-hidden bg-[#0d0d0d] border border-zinc-800 select-none touch-pan-y ${
+        className={`group relative aspect-square w-full rounded-3xl overflow-hidden merch-stage bg-white border border-black/10 select-none touch-pan-y ${
           showModel ? "" : "cursor-grab active:cursor-grabbing"
         }`}
       >
