@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { Reveal } from "../components/Reveal";
+import SaleScroll from "./SaleScroll";
 import ClothingRailHero from "@/components/ui/product-rail-gallery";
 import type { RailGarment } from "@/components/ui/product-rail-gallery";
 
@@ -596,26 +597,7 @@ export default function Merch() {
           </section>
 
           {/* Black Friday and Cyber Monday, full screen */}
-          {saleOn && (
-            <section className="merch-sale relative w-full min-h-[100svh] flex flex-col justify-center overflow-hidden px-6 py-24" style={{ background: "#0A0A0A", color: "#F2EFE7" }}>
-              <div className="w-full max-w-[1400px] mx-auto">
-                <p className="text-sm sm:text-base font-bold uppercase tracking-[0.3em] mb-6" style={{ color: "#FF5A1F" }}>Nov 27 to Dec 1</p>
-                <h2 className="merch-sale-word font-extrabold leading-[0.85] tracking-tighter" style={{ color: "#F2EFE7" }}>Black Friday</h2>
-                <h2 className="merch-sale-word font-extrabold leading-[0.85] tracking-tighter" style={{ color: "#FF5A1F" }}>Cyber Monday</h2>
-                <div className="mt-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
-                  <p className="merch-sale-off font-extrabold leading-none tracking-tighter" style={{ color: "#F2EFE7" }}>Up to 33% off</p>
-                  <div className="flex flex-col gap-4 sm:items-end sm:text-right">
-                    <p className="text-lg leading-8 max-w-sm" style={{ color: "rgba(242,239,231,.75)" }}>
-                      Shorts 33% off. Snapbacks 20% off. Prices already marked down, no code needed.
-                    </p>
-                    <a href="#rail" className="inline-flex items-center gap-2 self-start sm:self-end rounded-full px-7 py-3.5 text-sm font-bold" style={{ background: "#FF5A1F", color: "#0A0A0A" }}>
-                      Shop the sale <ArrowRight className="w-4 h-4" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
-          )}
+          {saleOn && <SaleScroll />}
 
           {/* Clothing rail */}
           <section id="rail" className="w-full scroll-mt-24">
