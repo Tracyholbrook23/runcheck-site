@@ -522,6 +522,7 @@
 /* Product rail: skip the scroll-in photo effect, it leaves turned pieces washed out */
 .era-subpage [data-slot="clothing-rail-hero"] img{animation:none!important;filter:none!important;clip-path:none!important}
 /* Merch: full-screen sale type */
-.era-subpage.merch-flat .merch-sale{background:#0A0A0A!important}
+.era-subpage.merch-flat>div>section.merch-sale.merch-sale{background:#0A0A0A!important}
+.era-subpage [data-slot="clothing-rail-hero"] [class*="bg-black"]{background-color:#000!important}
 .merch-sale .merch-sale-word{font-size:clamp(3rem,9.4vw,12rem)!important;line-height:.88!important;margin:0;max-width:none!important}
 .merch-sale .merch-sale-off{font-family:var(--font-runcheck);font-style:italic;text-transform:uppercase;letter-spacing:-.055em;font-size:clamp(2.4rem,7vw,7.5rem);margin:0}
