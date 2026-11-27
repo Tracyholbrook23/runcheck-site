@@ -236,7 +236,8 @@ const PRODUCTS: Product[] = [
     badge: "New drop",
     description:
       "Black AS Colour premium hoodie with the full RunCheck logo printed big on the front. Relaxed unisex fit, made for cold mornings at the court.",
-    price: "$41.46",
+    price: "$44.99",
+    compareAt: "$59.99",
     priceNote: "unisex sizes S to 3XL",
     details: [
       "AS Colour premium heavyweight hoodie",
@@ -262,7 +263,8 @@ const PRODUCTS: Product[] = [
     badge: "New drop",
     description:
       "Black ribbed knit beanie with the RunCheck logo embroidered on the cuff. Warm, comfy, and built for early morning runs at the park.",
-    price: "$19.51",
+    price: "$21.99",
+    compareAt: "$29.99",
     priceNote: "one size fits most",
     details: [
       "Ribbed knit with a folded cuff",
@@ -317,8 +319,8 @@ const SHOP_ITEMS: ShopItem[] = SHOP_ORDER.flatMap((pid) => {
 });
 
 const RAIL_ITEMS: RailGarment[] = [
-  { id: "hoodie-black", name: "Logo Hoodie · Black", tag: "$41.46", description: "AS Colour premium hoodie with the full RunCheck logo printed big on the front. New drop.", details: ["Relaxed unisex fit", "S to 3XL"], image: "/merch/rail/hoodie-black.webp", backImage: "/merch/rail/hoodie-black-back.webp" },
-  { id: "beanie-black", name: "Cuffed Beanie · Black", tag: "$19.51", description: "Ribbed knit beanie with the RunCheck logo embroidered on the cuff. New drop.", details: ["Embroidered logo", "One size fits most"], image: "/merch/rail/beanie-black.webp", backImage: "/merch/rail/beanie-black-2.webp" },
+  { id: "hoodie-black", name: "Logo Hoodie · Black", tag: "$44.99", description: "AS Colour premium hoodie with the full RunCheck logo printed big on the front. New drop, Black Friday 25% off.", details: ["Relaxed unisex fit", "S to 3XL"], image: "/merch/rail/hoodie-black.webp", backImage: "/merch/rail/hoodie-black-back.webp" },
+  { id: "beanie-black", name: "Cuffed Beanie · Black", tag: "$21.99", description: "Ribbed knit beanie with the RunCheck logo embroidered on the cuff. New drop, Black Friday 27% off.", details: ["Embroidered logo", "One size fits most"], image: "/merch/rail/beanie-black.webp", backImage: "/merch/rail/beanie-black-2.webp" },
   { id: "tee-black", name: "Logo Tee · Black", tag: "$24.99", description: "Super soft Bella+Canvas tee with the RunCheck logo on the chest.", details: ["Bella+Canvas cotton", "Classic fit"], image: "/merch/rail/tee-black.webp", backImage: "/merch/rail/tee-black-back.webp" },
   { id: "snapback-black", name: "Snapback · Black", tag: "$27.99", description: "Structured snapback with the RunCheck logo embroidered on the front. Black Friday, 20% off.", details: ["Embroidered logo", "One size, adjustable"], image: "/merch/rail/snapback-black.webp", backImage: "/merch/rail/snapback-black-back.webp" },
   { id: "tee-orange", name: "Logo Tee · Orange", tag: "$24.99", description: "Super soft Bella+Canvas tee with the RunCheck logo on the chest.", details: ["Bella+Canvas cotton", "Classic fit"], image: "/merch/rail/tee-orange.webp", backImage: "/merch/rail/tee-orange-back.webp" },

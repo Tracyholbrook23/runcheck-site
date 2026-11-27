@@ -38,7 +38,7 @@ export function SaleScroll() {
           <div className="mt-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
             <ScrollAssembleText as="p" text="Up to 33% off" progress={progress} range={[0.18, 0.5]} spread={spread} className="merch-sale-off font-extrabold leading-none tracking-tighter" style={{ color: "#F2EFE7" }} />
             <motion.div className="flex flex-col gap-4 sm:items-end sm:text-right" style={reduce ? undefined : { opacity: detailsOpacity, y: detailsY }}>
-              <p className="text-lg leading-8 max-w-sm" style={{ color: "rgba(242,239,231,.75)" }}>Shorts 33% off. Snapbacks 20% off. Prices already marked down, no code needed.</p>
+              <p className="text-lg leading-8 max-w-sm" style={{ color: "rgba(242,239,231,.75)" }}>Shorts 33% off. Beanies 27% off. Hoodies 25% off. Snapbacks 20% off. Prices already marked down, no code needed.</p>
               <a href="#rail" className="inline-flex items-center gap-2 self-start sm:self-end rounded-full px-7 py-3.5 text-sm font-bold" style={{ background: "#FF5A1F", color: "#0A0A0A" }}>Shop the sale <ArrowRight className="w-4 h-4" /></a>
             </motion.div>
           </div>
