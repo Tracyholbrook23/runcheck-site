@@ -8,6 +8,7 @@ import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { Reveal } from "../components/Reveal";
 import SaleScroll from "./SaleScroll";
+import ShopGrid, { type ShopItem } from "./ShopGrid";
 import ClothingRailHero from "@/components/ui/product-rail-gallery";
 import type { RailGarment } from "@/components/ui/product-rail-gallery";
 
@@ -172,7 +173,7 @@ const PRODUCTS: Product[] = [
         id: "black",
         label: "Black",
         swatch: "#0a0a0a",
-        buyUrl: `${SHOP_URL}/runcheck-logo-shorts-black`,
+        buyUrl: `${SHOP_URL}/runcheck-youth-logo-shorts-black`,
         spinFrames: [
           { src: "https://imgproxy.fourthwall.dev/cMobEcLGf1-OFsZZeCi80TNGR2FYGDGIO0zcWa4SI-I/w:1920/sm:1/enc/elWCQYc98Re_nhJY/lc63iAd-uybB4v7M/YyNmRIYXrHm2jNHk/3cyDz2yFBaZ7Sxxn/Jh69IxgLIm2Phx8l/jASfCA2dRKkWPns2/nqi63sKhSVFSbsBQ/68ZpOZ_1wQwGKjks/a2myjoRGE0tmmuLy/WnuDYpqdK9JF69Rj/7phvD0uopMc97sHL/_fmLui_5jcAMF9-u/-RvdJkbioibMyb1x/p63typGws5jDc1dC/p9TAw_UAZFI.webp", alt: "RunCheck Youth Logo Shorts in black, front view" },
           { src: "https://imgproxy.fourthwall.dev/b7NQC-2Tg1TDUx4iCHqE3l-TrdXvq8GAMVI2nXPI8pE/w:1920/sm:1/enc/jGr1VmIuuniv2f2o/EudUe8-iZKBgnsM2/BDQM2z8wg43urj06/KuSeIbjD0t0zq4YP/mf-nfgRFR8VhyTma/MTA7SD4nwkAbglwZ/S4PMVhJCdlezr3WB/7-J37S5ePb8R03aj/6Z21oalu6kstQUOe/IvriR8U5q3F8zGcH/Hvtl_ppIyMOlHixI/KnPRvcmiVdMqW8rm/Jx6k-88Y2_2Tw1zm/Rb3lMkrc62S8UIcO/xnBznoHj6oE.webp", alt: "RunCheck Youth Logo Shorts in black, back view" },
@@ -232,6 +233,34 @@ const PRODUCTS: Product[] = [
 ];
 
 /* Clothing rail: cut-out photos on a 400 x 570 canvas in public/merch/rail. */
+/* Every colorway as its own card for the Shop all grid, same order as Fourthwall. */
+const SHOP_META: Record<string, { category: ShopItem["category"]; youth?: boolean; note: string; short: string }> = {
+  shorts: { category: "Shorts", note: "Adult 2XS to 6XL", short: "Adult Logo Shorts" },
+  "youth-shorts": { category: "Shorts", youth: true, note: "Youth 8 to 20", short: "Youth Logo Shorts" },
+  "logo-tee": { category: "Tees", note: "Unisex", short: "Logo Tee" },
+  snapback: { category: "Hats", note: "One size", short: "Snapback" },
+};
+const SHOP_ORDER = ["shorts", "youth-shorts", "logo-tee", "snapback"];
+const SHOP_ITEMS: ShopItem[] = SHOP_ORDER.flatMap((pid) => {
+  const p = PRODUCTS.find((x) => x.id === pid);
+  const meta = SHOP_META[pid];
+  if (!p || !meta) return [];
+  return p.colorways.map((c) => ({
+    id: `${p.id}-${c.id}`,
+    name: `RunCheck ${meta.short}`,
+    color: c.label,
+    swatch: c.swatch,
+    category: meta.category,
+    youth: meta.youth,
+    price: p.price,
+    compareAt: p.compareAt,
+    url: c.buyUrl,
+    image: c.spinFrames[0].src,
+    hoverImage: c.spinFrames[1]?.src,
+    note: meta.note,
+  }));
+});
+
 const RAIL_ITEMS: RailGarment[] = [
   { id: "tee-black", name: "Logo Tee · Black", tag: "$24.99", description: "Super soft Bella+Canvas tee with the RunCheck logo on the chest.", details: ["Bella+Canvas cotton", "Classic fit"], image: "/merch/rail/tee-black.webp", backImage: "/merch/rail/tee-black-back.webp" },
   { id: "snapback-black", name: "Snapback · Black", tag: "$27.99", description: "Structured snapback with the RunCheck logo embroidered on the front. Black Friday, 20% off.", details: ["Embroidered logo", "One size, adjustable"], image: "/merch/rail/snapback-black.webp", backImage: "/merch/rail/snapback-black-back.webp" },
@@ -595,11 +624,19 @@ export default function Merch() {
               <h2 className="text-5xl sm:text-7xl font-extrabold tracking-tighter leading-none mb-8" style={{ color: "#F2EFE7" }}>
                 RunCheck Gear
               </h2>
-              <a href="#rail" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold" style={{ background: "#F2EFE7", color: "#0A0A0A" }}>
-                Shop the rail <ArrowRight className="w-4 h-4" />
-              </a>
+              <div className="flex flex-wrap gap-3">
+                <a href="#shop" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold" style={{ background: "#FF5A1F", color: "#0A0A0A" }}>
+                  Shop all {SHOP_ITEMS.length} <ArrowRight className="w-4 h-4" />
+                </a>
+                <a href="#rail" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold" style={{ background: "transparent", color: "#F2EFE7", border: "1px solid rgba(242,239,231,.3)" }}>
+                  Browse the rail
+                </a>
+              </div>
             </motion.div>
           </section>
+
+          {/* Shop all: every product, searchable */}
+          <ShopGrid items={SHOP_ITEMS} saleOn={saleOn} allUrl="https://runcheck-shop.fourthwall.com/collections/all" />
 
           {/* Black Friday and Cyber Monday, full screen */}
           {saleOn && <SaleScroll />}
@@ -667,7 +704,7 @@ export default function Merch() {
                 Get notified when new gear drops
               </h2>
               <p className="text-zinc-400 text-base leading-8 max-w-md">
-                No spam, just one email the moment new tees and hats go live.
+                No spam, just one email when new gear drops.
               </p>
             </Reveal>
             <Reveal delay={100} className="w-full">
