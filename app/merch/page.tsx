@@ -3,7 +3,7 @@
 import { useState, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
 import { Reveal } from "../components/Reveal";
@@ -563,37 +563,42 @@ export default function Merch() {
         <div className="relative z-10 flex flex-col min-h-screen">
           <Nav activePath="/merch" />
 
-          {/* Hero: full-bleed merch photo (separate crops for phone and desktop) */}
-          <section className="merch-hero relative min-h-[100svh] w-full overflow-hidden flex items-start md:items-end" style={{ background: "#0A0A0A" }}>
+          {/* Hero: full-bleed merch photo only (separate crops for phone and desktop) */}
+          <section className="merch-hero relative h-[100svh] w-full overflow-hidden" style={{ background: "#0A0A0A" }}>
+            <h1 className="sr-only">RunCheck Gear</h1>
             <picture>
               <source media="(min-width: 768px)" srcSet="/merch/hero-desktop.webp" />
               <img
                 src="/merch/hero-mobile.webp"
                 alt="RunCheck tees and snapbacks on a basketball court"
-                className="absolute inset-0 h-full w-full object-cover object-bottom md:object-right"
+                className="absolute inset-0 h-full w-full object-cover object-center md:object-right"
                 fetchPriority="high"
               />
             </picture>
-            <div aria-hidden="true" className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(to bottom, rgba(10,10,10,.75) 0%, rgba(10,10,10,.2) 45%, rgba(10,10,10,0) 60%)" }} />
-            <div aria-hidden="true" className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(to right, rgba(10,10,10,.88) 0%, rgba(10,10,10,.6) 35%, rgba(10,10,10,0) 62%), linear-gradient(to top, rgba(10,10,10,.6) 0%, rgba(10,10,10,0) 40%)" }} />
-            <div className="relative z-10 w-full max-w-6xl mx-auto px-6 pt-28 md:pt-0 md:pb-24" style={{ color: "#F2EFE7" }}>
-              <p className="mc-sub text-[11px] font-bold uppercase tracking-widest mb-4" style={{ color: "#FF5A1F" }}>Merch</p>
-              <h2 className="mc-title text-5xl sm:text-7xl font-extrabold tracking-tighter leading-none mb-5" style={{ color: "#F2EFE7" }}>
+            {/* Light shade at the top so the nav stays readable */}
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40" style={{ background: "linear-gradient(to bottom, rgba(10,10,10,.6), rgba(10,10,10,0))" }} />
+            <a href="#gear" aria-label="Scroll down" className="absolute bottom-8 left-1/2 -translate-x-1/2 flex h-12 w-12 items-center justify-center rounded-full" style={{ background: "rgba(10,10,10,.45)", color: "#F2EFE7", border: "1px solid rgba(255,255,255,.15)" }}>
+              <ChevronDown className="w-5 h-5 animate-bounce" />
+            </a>
+          </section>
+
+          {/* Intro, revealed on scroll */}
+          <section id="gear" className="merch-intro relative w-full px-6 py-24 sm:py-32" style={{ background: "#0A0A0A", color: "#F2EFE7" }}>
+            <motion.div
+              className="w-full max-w-6xl mx-auto"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <p className="text-[11px] font-bold uppercase tracking-widest mb-4" style={{ color: "#FF5A1F" }}>Merch</p>
+              <h2 className="text-5xl sm:text-7xl font-extrabold tracking-tighter leading-none mb-8" style={{ color: "#F2EFE7" }}>
                 RunCheck Gear
               </h2>
-              <p className="mc-sub text-base sm:text-lg leading-7 sm:leading-8 max-w-md" style={{ color: "rgba(242,239,231,.85)" }}>
-                Gear for the pickup basketball community, made to actually wear on the court and off it.
-              </p>
-              {saleOn && (
-                <p className="mc-sub mt-5 text-base font-bold" style={{ color: "#F2EFE7" }}>
-                  <span className="uppercase tracking-widest mr-3" style={{ color: "#FF5A1F" }}>Black Friday + Cyber Monday</span>
-                  Up to 33% off hats and shorts
-                </p>
-              )}
-              <a href="#rail" className="mc-sub mt-7 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold" style={{ background: "#F2EFE7", color: "#0A0A0A" }}>
+              <a href="#rail" className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold" style={{ background: "#F2EFE7", color: "#0A0A0A" }}>
                 Shop the rail <ArrowRight className="w-4 h-4" />
               </a>
-            </div>
+            </motion.div>
           </section>
 
           {/* Black Friday and Cyber Monday, full screen */}
