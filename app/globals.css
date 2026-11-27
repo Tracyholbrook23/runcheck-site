@@ -433,8 +433,10 @@
 
 /* Android signup in the footer */
 .rc-android{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 1.4rem;padding:1.2rem 1.4rem;border-radius:22px;background:rgba(242,239,231,.05);border:1px solid rgba(242,239,231,.12);font-family:"Oswald","Arial Narrow",Arial,sans-serif}
-.rc-android label{font-size:1rem;color:rgba(242,239,231,.78)}
-.rc-android label strong{color:#F2EFE7;font-weight:600}
+.rc-android label,.rc-android p{margin:0;font-size:1rem;color:rgba(242,239,231,.78)}
+.rc-android label strong,.rc-android p strong{color:#F2EFE7;font-weight:600}
+.rc-android-cta{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:.75rem 1.4rem;border-radius:999px;background:#FF5A1F;color:#0A0A0A;font:600 .95rem "Oswald",Arial,sans-serif;text-decoration:none}
+.rc-android-cta:hover{background:#ff7a47}
 .rc-android-row{display:flex;gap:.5rem;flex:1 1 320px;max-width:440px}
 .rc-android input{flex:1;min-width:0;padding:.75rem 1rem;border-radius:999px;border:1px solid rgba(242,239,231,.2);background:rgba(242,239,231,.05);color:#F2EFE7;font:inherit;font-size:16px}
 .rc-android input:focus{outline:none;border-color:#FF5A1F}
