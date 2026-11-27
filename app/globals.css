@@ -519,3 +519,5 @@
 /* Theme tokens used by components/ui (product rail) */
 :root{--muted-foreground:#5f5950;--card:#faf7f0;--card-foreground:var(--ink);--border:rgba(21,19,15,.14)}
 @theme inline{--color-muted-foreground:var(--muted-foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-border:var(--border)}
+/* Product rail: skip the scroll-in photo effect, it leaves turned pieces washed out */
+.era-subpage [data-slot="clothing-rail-hero"] img{animation:none!important;filter:none!important;clip-path:none!important}
