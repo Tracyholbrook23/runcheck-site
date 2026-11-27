@@ -10,7 +10,8 @@ export type ShopItem = {
   name: string;
   color: string;
   swatch: string;
-  category: "Shorts" | "Hats" | "Tees";
+  category: "Shorts" | "Hats" | "Tees" | "Hoodies";
+  isNew?: boolean;
   youth?: boolean;
   price: string;
   compareAt?: string;
@@ -20,7 +21,7 @@ export type ShopItem = {
   note: string;
 };
 
-const FILTERS = ["All", "Shorts", "Hats", "Tees", "Youth", "On sale"] as const;
+const FILTERS = ["All", "New", "Shorts", "Hoodies", "Hats", "Tees", "Youth", "On sale"] as const;
 type Filter = (typeof FILTERS)[number];
 type Sort = "featured" | "low" | "high";
 
@@ -36,9 +37,10 @@ export function ShopGrid({ items, saleOn, allUrl }: { items: ShopItem[]; saleOn:
     const list = items.filter((it) => {
       if (filter === "Youth" && !it.youth) return false;
       if (filter === "On sale" && !(saleOn && it.compareAt)) return false;
-      if ((filter === "Shorts" || filter === "Hats" || filter === "Tees") && it.category !== filter) return false;
+      if (filter === "New" && !it.isNew) return false;
+      if ((filter === "Shorts" || filter === "Hats" || filter === "Tees" || filter === "Hoodies") && it.category !== filter) return false;
       if (!q) return true;
-      const hay = `${it.name} ${it.color} ${it.category} ${it.youth ? "youth kids" : "adult"} ${it.category === "Hats" ? "snapback cap" : ""} ${it.category === "Tees" ? "shirt t-shirt" : ""}`.toLowerCase();
+      const hay = `${it.name} ${it.color} ${it.category} ${it.youth ? "youth kids" : "adult"} ${it.category === "Hats" ? "snapback cap hat beanie" : ""} ${it.category === "Hoodies" ? "hoodie sweatshirt" : ""} ${it.isNew ? "new" : ""} ${it.category === "Tees" ? "shirt t-shirt" : ""}`.toLowerCase();
       return q.split(/\s+/).every((w) => hay.includes(w));
     });
     if (sort === "low") return [...list].sort((a, b) => num(a.price) - num(b.price));
@@ -175,6 +177,11 @@ function ProductCard({ item, saleOn, eager }: { item: ShopItem; saleOn: boolean;
             sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"
             className="object-contain p-4 sm:p-6 opacity-0 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-[1.04]"
           />
+        )}
+        {!onSale && item.isNew && (
+          <span className="absolute left-3 top-3 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: "#15130F" }}>
+            New
+          </span>
         )}
         {onSale && (
           <span className="absolute left-3 top-3 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: "#D9480F" }}>

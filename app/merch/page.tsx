@@ -230,17 +230,71 @@ const PRODUCTS: Product[] = [
       },
     ],
   },
+  {
+    id: "hoodie",
+    name: "RunCheck Logo Hoodie",
+    badge: "New drop",
+    description:
+      "Black AS Colour premium hoodie with the full RunCheck logo printed big on the front. Relaxed unisex fit, made for cold mornings at the court.",
+    price: "$41.46",
+    priceNote: "unisex sizes S to 3XL",
+    details: [
+      "AS Colour premium heavyweight hoodie",
+      "Full RunCheck logo printed big on the front",
+      "Relaxed unisex fit, S to 3XL",
+    ],
+    colorways: [
+      {
+        id: "black",
+        label: "Black",
+        swatch: "#0a0a0a",
+        buyUrl: `${SHOP_URL}/runcheck-logo-hoodie`,
+        spinFrames: [
+          { src: "/merch/grid/hoodie-black.webp", alt: "RunCheck Logo Hoodie in black, front view" },
+          { src: "/merch/grid/hoodie-black-back.webp", alt: "RunCheck Logo Hoodie in black, back view" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "beanie",
+    name: "RunCheck Cuffed Beanie",
+    badge: "New drop",
+    description:
+      "Black ribbed knit beanie with the RunCheck logo embroidered on the cuff. Warm, comfy, and built for early morning runs at the park.",
+    price: "$19.51",
+    priceNote: "one size fits most",
+    details: [
+      "Ribbed knit with a folded cuff",
+      "RunCheck logo embroidered on the cuff",
+      "One size fits most",
+    ],
+    colorways: [
+      {
+        id: "black",
+        label: "Black",
+        swatch: "#0a0a0a",
+        buyUrl: `${SHOP_URL}/runcheck-cuffed-beanie`,
+        spinFrames: [
+          { src: "/merch/grid/beanie-black.webp", alt: "RunCheck Cuffed Beanie in black, front view" },
+          { src: "/merch/grid/beanie-black-2.webp", alt: "RunCheck Cuffed Beanie in black, side view" },
+        ],
+      },
+    ],
+  },
 ];
 
 /* Clothing rail: cut-out photos on a 400 x 570 canvas in public/merch/rail. */
 /* Every colorway as its own card for the Shop all grid, same order as Fourthwall. */
-const SHOP_META: Record<string, { category: ShopItem["category"]; youth?: boolean; note: string; short: string }> = {
+const SHOP_META: Record<string, { category: ShopItem["category"]; youth?: boolean; note: string; short: string; isNew?: boolean }> = {
+  hoodie: { category: "Hoodies", note: "Unisex S to 3XL", short: "Logo Hoodie", isNew: true },
+  beanie: { category: "Hats", note: "One size", short: "Cuffed Beanie", isNew: true },
   shorts: { category: "Shorts", note: "Adult 2XS to 6XL", short: "Adult Logo Shorts" },
   "youth-shorts": { category: "Shorts", youth: true, note: "Youth 8 to 20", short: "Youth Logo Shorts" },
   "logo-tee": { category: "Tees", note: "Unisex", short: "Logo Tee" },
   snapback: { category: "Hats", note: "One size", short: "Snapback" },
 };
-const SHOP_ORDER = ["shorts", "youth-shorts", "logo-tee", "snapback"];
+const SHOP_ORDER = ["hoodie", "beanie", "shorts", "youth-shorts", "logo-tee", "snapback"];
 const SHOP_ITEMS: ShopItem[] = SHOP_ORDER.flatMap((pid) => {
   const p = PRODUCTS.find((x) => x.id === pid);
   const meta = SHOP_META[pid];
@@ -258,10 +312,13 @@ const SHOP_ITEMS: ShopItem[] = SHOP_ORDER.flatMap((pid) => {
     image: c.spinFrames[0].src,
     hoverImage: c.spinFrames[1]?.src,
     note: meta.note,
+    isNew: meta.isNew,
   }));
 });
 
 const RAIL_ITEMS: RailGarment[] = [
+  { id: "hoodie-black", name: "Logo Hoodie · Black", tag: "$41.46", description: "AS Colour premium hoodie with the full RunCheck logo printed big on the front. New drop.", details: ["Relaxed unisex fit", "S to 3XL"], image: "/merch/rail/hoodie-black.webp", backImage: "/merch/rail/hoodie-black-back.webp" },
+  { id: "beanie-black", name: "Cuffed Beanie · Black", tag: "$19.51", description: "Ribbed knit beanie with the RunCheck logo embroidered on the cuff. New drop.", details: ["Embroidered logo", "One size fits most"], image: "/merch/rail/beanie-black.webp", backImage: "/merch/rail/beanie-black-2.webp" },
   { id: "tee-black", name: "Logo Tee · Black", tag: "$24.99", description: "Super soft Bella+Canvas tee with the RunCheck logo on the chest.", details: ["Bella+Canvas cotton", "Classic fit"], image: "/merch/rail/tee-black.webp", backImage: "/merch/rail/tee-black-back.webp" },
   { id: "snapback-black", name: "Snapback · Black", tag: "$27.99", description: "Structured snapback with the RunCheck logo embroidered on the front. Black Friday, 20% off.", details: ["Embroidered logo", "One size, adjustable"], image: "/merch/rail/snapback-black.webp", backImage: "/merch/rail/snapback-black-back.webp" },
   { id: "tee-orange", name: "Logo Tee · Orange", tag: "$24.99", description: "Super soft Bella+Canvas tee with the RunCheck logo on the chest.", details: ["Bella+Canvas cotton", "Classic fit"], image: "/merch/rail/tee-orange.webp", backImage: "/merch/rail/tee-orange-back.webp" },
@@ -274,6 +331,8 @@ const RAIL_ITEMS: RailGarment[] = [
 ];
 
 const RAIL_LINKS: Record<string, string> = {
+  "hoodie-black": `${SHOP_URL}/runcheck-logo-hoodie`,
+  "beanie-black": `${SHOP_URL}/runcheck-cuffed-beanie`,
   "tee-black": `${SHOP_URL}/runcheck-logo-tee`,
   "tee-orange": `${SHOP_URL}/runcheck-logo-tee-orange`,
   "tee-white": `${SHOP_URL}/runcheck-logo-tee-white`,
