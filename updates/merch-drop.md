@@ -8,7 +8,7 @@ The RunCheck snapback now comes in **black, tan and white**. Structured mid-prof
 
 The **RunCheck logo tee** is here too, with the full-color logo on the chest. Pick your size at checkout.
 
-- Snapback: $27.99
+- Snapback: $35.00
 - Logo tee: $24.99
 
 [Shop the merch](/merch)
