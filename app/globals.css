@@ -536,4 +536,7 @@
 .era-subpage .merch-shop img{animation:none!important;filter:none!important;clip-path:none!important}
 .merch-shop .merch-shop-title{font-size:clamp(2.6rem,7vw,5.5rem)!important;line-height:.9!important;margin:0;color:#15130F!important}
 .merch-shop-bar{background:rgba(244,241,234,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.merch-shop-bar::before{content:"";position:absolute;left:50%;width:100vw;transform:translateX(-50%);bottom:100%;height:calc(6rem + env(safe-area-inset-top,0px));background:rgba(244,241,234,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .2s}
+.merch-shop-bar.is-stuck{box-shadow:0 8px 16px -12px rgba(21,19,15,.25)}
+.merch-shop-bar.is-stuck::before{opacity:1}
 .no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}

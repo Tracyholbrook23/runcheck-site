@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Search, X } from "lucide-react";
@@ -31,6 +31,25 @@ export function ShopGrid({ items, saleOn, allUrl }: { items: ShopItem[]; saleOn:
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("All");
   const [sort, setSort] = useState<Sort>("featured");
+  const barRef = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+
+  // Track when the controls bar is pinned so its backdrop can fill the space behind the nav
+  useEffect(() => {
+    const check = () => {
+      const bar = barRef.current;
+      if (!bar) return;
+      const pinTop = parseFloat(getComputedStyle(bar).top) || 0;
+      setStuck(bar.getBoundingClientRect().top <= pinTop + 1);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -66,7 +85,7 @@ export function ShopGrid({ items, saleOn, allUrl }: { items: ShopItem[]; saleOn:
         </div>
 
         {/* Controls: sticky so search and filters stay in reach while browsing */}
-        <div className="merch-shop-bar sticky top-16 sm:top-20 z-30 -mx-4 sm:mx-0 px-4 sm:px-0 py-3 mb-6">
+        <div ref={barRef} className={`merch-shop-bar${stuck ? " is-stuck" : ""} sticky top-16 sm:top-20 z-30 -mx-4 sm:mx-0 px-4 sm:px-0 py-3 mb-6`}>
           <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
             <label className="relative flex-1 lg:flex-none lg:w-72">
               <span className="sr-only">Search products</span>
